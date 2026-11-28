@@ -30,11 +30,11 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.04;margin:8px 0;color:#fff;font-
 #status.hidden{display:none!important}
 /* Role-specific cards must stay hidden even though .tile sets display:flex. */
 .hidden,[hidden]{display:none!important}
-#makeOrder.hidden,#cateringOrders.hidden,#payroll.hidden,#payrollLocked.hidden{display:none!important}
+#makeOrder.hidden,#cateringOrders.hidden,#payroll.hidden,#payrollLocked.hidden,#trainer.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
 /* Triangle layout: Make an order centred above the two staff destinations. */
 #makeOrder{grid-column:1/-1;width:min(560px,100%);justify-self:center}
-#cateringOrders,#payroll,#restaurantManagement{grid-column:auto}
+#cateringOrders,#payroll,#trainer,#restaurantManagement{grid-column:auto}
 .tile{position:relative;display:flex;flex-direction:column;min-height:230px;padding:25px;border-radius:19px;border:1px solid #51420d;background:linear-gradient(145deg,#1b1b1b,#101010);color:var(--white);text-decoration:none;box-shadow:0 15px 38px #0005;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;overflow:hidden}
 .tile:not(.locked):hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 20px 44px #0008,0 0 0 1px #ffd00022}
 .tile:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -51,7 +51,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.04;margin:8px 0;color:#fff;font-
 .lock-mark{position:absolute;right:22px;top:22px;padding:7px 10px;border:1px solid #454545;border-radius:999px;background:#242424;color:#aaa;font-size:11px;font-weight:900;letter-spacing:.08em}
 #roleName{color:var(--gold);font-weight:850}
 footer{max-width:1120px;margin:0 auto 28px;padding:0 22px;color:#716b5b;font-size:12px;text-align:center}
-@media(max-width:700px){.top{padding:10px 15px;min-height:82px}.brand{gap:9px}.brand img{width:79px;height:58px}.brand-copy strong{font-size:20px}.brand-copy small{font-size:8px;letter-spacing:.1em}main{margin:30px auto 48px;padding:0 15px}.grid{grid-template-columns:1fr}#makeOrder{grid-column:1;width:100%}#cateringOrders,#payroll,#restaurantManagement{grid-column:1}.tile{min-height:205px;padding:21px}h1{font-size:34px}}
+@media(max-width:700px){.top{padding:10px 15px;min-height:82px}.brand{gap:9px}.brand img{width:79px;height:58px}.brand-copy strong{font-size:20px}.brand-copy small{font-size:8px;letter-spacing:.1em}main{margin:30px auto 48px;padding:0 15px}.grid{grid-template-columns:1fr}#makeOrder{grid-column:1;width:100%}#cateringOrders,#payroll,#trainer,#restaurantManagement{grid-column:1}.tile{min-height:205px;padding:21px}h1{font-size:34px}}
 
 
 .uploaded-image-area{display:flex;justify-content:center;align-items:center;width:100%;margin:16px auto 18px}
@@ -111,6 +111,13 @@ footer{max-width:1120px;margin:0 auto 28px;padding:0 22px;color:#716b5b;font-siz
       <h2>Payroll</h2>
       <p id="payrollDescription">Open the WigWam profit-share calculator and payment tracking.</p>
       <span class="action" id="payrollAction">Open payroll →</span>
+    </a>
+    <a class="tile hidden" id="trainer" href="./trainer.html">
+      <span class="lock-mark hidden" id="trainerLockMark">🔒 TRAINER &amp; MANAGEMENT ONLY</span>
+      <span class="icon" id="trainerIcon" aria-hidden="true">🎓</span>
+      <h2>Trainer</h2>
+      <p id="trainerDescription">Open the Trainer area for training resources and guidance.</p>
+      <span class="action" id="trainerAction">Open Trainer area →</span>
     </a>
     <a class="tile hidden" id="restaurantManagement" href="./restaurant-management.html">
       <span class="icon" aria-hidden="true">📊</span>
@@ -173,7 +180,7 @@ footer{max-width:1120px;margin:0 auto 28px;padding:0 22px;color:#716b5b;font-siz
     try {
       const result = await request({action:"session",access_token:token});
       const user = result.user;
-      if(!user || (!user.isCustomer && !user.isEmployee && !user.isManagement)) {
+      if(!user || (!user.isCustomer && !user.isEmployee && !user.isManagement && !user.isTrainer)) {
         redirectToSignIn();
         return;
       }
@@ -184,6 +191,7 @@ footer{max-width:1120px;margin:0 auto 28px;padding:0 22px;color:#716b5b;font-siz
       if(user.isCustomer) roleNames.push("Customer");
       if(user.isEmployee) roleNames.push("Employee");
       if(user.isManagement) roleNames.push("Management");
+      if(user.isTrainer) roleNames.push("Trainer");
       $("roleLine").innerHTML = "Signed in as <span id='roleName'></span>";
       $("roleName").textContent = roleNames.join(" · ");
 
@@ -191,6 +199,30 @@ footer{max-width:1120px;margin:0 auto 28px;padding:0 22px;color:#716b5b;font-siz
       setTileVisibility("makeOrder",Boolean(user.isCustomer || isStaff));
       setTileVisibility("cateringOrders",isStaff);
       setTileVisibility("restaurantManagement",Boolean(user.isManagement));
+
+      // Trainer access is limited to Trainer and Management; Employees see a locked tile.
+      const canUseTrainer = Boolean(user.isTrainer || user.isManagement);
+      const canSeeTrainer = Boolean(user.isEmployee || user.isTrainer || user.isManagement);
+      const trainerTile = $("trainer");
+      setTileVisibility("trainer",canSeeTrainer);
+      trainerTile.classList.toggle("locked",!canUseTrainer);
+      if (canUseTrainer) {
+        trainerTile.setAttribute("href","./trainer.html");
+        trainerTile.removeAttribute("aria-disabled");
+        trainerTile.removeAttribute("tabindex");
+        $("trainerLockMark").classList.add("hidden");
+        $("trainerIcon").textContent = "🎓";
+        $("trainerDescription").textContent = "Open the Trainer area for training resources and guidance.";
+        $("trainerAction").textContent = "Open Trainer area →";
+      } else {
+        trainerTile.removeAttribute("href");
+        trainerTile.setAttribute("aria-disabled","true");
+        trainerTile.setAttribute("tabindex","-1");
+        $("trainerLockMark").classList.remove("hidden");
+        $("trainerIcon").textContent = "🔒";
+        $("trainerDescription").textContent = "Restricted to members with the Trainer or Management Discord role.";
+        $("trainerAction").textContent = "Locked · Trainer or Management access required";
+      }
 
       // One Payroll tile: active for Management, visibly locked for Employees.
       const canUsePayroll = Boolean(user.isManagement);
