@@ -4,127 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070707">
-<title>WigWam · Trainer</title>
-<meta name="description" content="WigWam Trainer area.">
+<meta name="robots" content="noindex,nofollow">
+<title>WigWam · Temporarily Offline</title>
 <style>
-:root{color-scheme:dark;--black:#070707;--gold:#ffd000;--white:#f8f5e8;--muted:#b8b3a4;--line:#4d400d}
+:root{color-scheme:dark;--gold:#ffd000;--white:#f8f5e8;--muted:#b8b3a4}
 *{box-sizing:border-box}
-html,body{min-height:100%;margin:0;background:var(--black);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body{background:radial-gradient(ellipse at 50% -15%,rgba(255,208,0,.17),transparent 46%),#070707}
-header{border-bottom:1px solid #776000;background:rgba(4,4,4,.96);box-shadow:0 8px 30px #0008}
-.top{max-width:1180px;margin:auto;padding:12px 22px;min-height:102px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:15px;min-width:0}
-.brand img{width:112px;height:78px;object-fit:contain;filter:drop-shadow(0 5px 12px #ffc80025)}
-.brand-copy{display:grid;gap:2px}
-.brand-copy strong{color:var(--gold);font-size:clamp(20px,3vw,29px);font-weight:1000;letter-spacing:-.055em}
-.brand-copy small{color:#d9cda0;font-size:10px;font-weight:850;letter-spacing:.17em}
-button,.link{cursor:pointer;border:1px solid #5b4a0b;border-radius:10px;background:#191919;color:var(--white);font-weight:800;padding:10px 14px;text-decoration:none}
-button:hover,.link:hover{border-color:var(--gold);color:var(--gold)}
-main{max-width:1000px;margin:42px auto 70px;padding:0 22px}
-.panel{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1a1a1a,#101010);padding:28px;box-shadow:0 15px 38px #0005}
-.kicker{display:block;color:var(--gold);font-size:11px;font-weight:950;letter-spacing:.2em}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.04;margin:8px 0;color:#fff;font-weight:1000;letter-spacing:-.055em}
-p{color:var(--muted);line-height:1.55}
-#status{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#14130e;color:#d9d2bd}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
-#trainerContent[hidden]{display:none!important}
-#accessDenied{border-color:#74312b;background:#211210;color:#ffaaa2}
-@media(max-width:700px){.top{padding:10px 15px;min-height:82px}.brand{gap:9px}.brand img{width:79px;height:58px}.brand-copy strong{font-size:20px}.brand-copy small{font-size:8px;letter-spacing:.1em}main{margin:30px auto 48px;padding:0 15px}.panel{padding:21px}}
+html,body{min-height:100%;margin:0}
+body{display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% -15%,rgba(255,208,0,.15),transparent 48%),#070707;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100%,620px);padding:clamp(26px,6vw,52px);text-align:center;border:1px solid #5a490c;border-radius:22px;background:linear-gradient(145deg,#1b1b1b,#101010);box-shadow:0 22px 70px #0009}
+img{display:block;width:min(220px,65%);height:auto;max-height:160px;object-fit:contain;margin:0 auto 26px;filter:drop-shadow(0 5px 15px #ffc80028)}
+.kicker{margin:0 0 10px;color:var(--gold);font-size:11px;font-weight:950;letter-spacing:.2em}
+h1{margin:0;color:#fff;font-size:clamp(30px,7vw,44px);line-height:1.05;font-weight:1000;letter-spacing:-.05em}
+p{margin:18px 0 0;color:var(--muted);font-size:16px;line-height:1.6}
+footer{margin-top:28px;color:#827a62;font-size:11px;font-weight:800;letter-spacing:.14em}
 </style>
-<script src="./on-duty.js?v=3" defer></script>
-<script data-goatcounter="https://hodge5555.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
-<header>
-  <div class="top">
-    <div class="brand">
-      <img src="./assets/wigwam-logo.webp" alt="WigWam burger logo" width="112" height="78">
-      <div class="brand-copy"><strong>WIGWAM</strong><small>FRESH OFF THE GRILL!</small></div>
-    </div>
-    <aside id="wigwam-on-duty-widget" role="status" aria-live="polite" aria-atomic="true" title='Live count of members with the Discord "Clocked In" role' style="display:flex;flex:0 0 auto;align-items:center;gap:7px;width:max-content;max-width:100%;margin-left:12px;padding:7px 10px;border:1px solid #80670b;border-radius:12px;background:#0a0a0a;color:#f8f5e8;box-shadow:0 4px 16px #0008;font-family:Inter,ui-sans-serif,system-ui,sans-serif">
-      <span class="wigwam-duty-dot" aria-hidden="true" style="width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#d9a928"></span>
-      <span class="wigwam-duty-copy" style="display:grid;grid-template-columns:auto auto;align-items:center;column-gap:6px;row-gap:1px;min-width:0">
-        <span class="wigwam-duty-label" style="grid-column:1/-1;color:#d9cda0;font-size:8px;font-weight:900;letter-spacing:.12em;line-height:1.2;white-space:nowrap">WORKERS ON DUTY</span>
-        <strong class="wigwam-duty-count" style="color:#ffd000;font-size:21px;font-weight:1000;line-height:1.05;font-variant-numeric:tabular-nums">—</strong>
-        <small class="wigwam-duty-detail" style="align-self:center;color:#b8b3a4;font-size:8px;line-height:1.3;white-space:nowrap">Checking Discord…</small>
-      </span>
-    </aside>
-    <button id="signOut" type="button">Sign out</button>
-  </div>
-</header>
 <main>
-  <section class="panel" id="statusPanel">
-    <span class="kicker">WIGWAM TRAINER AREA</span>
-    <h1>Trainer</h1>
-    <p id="status">Checking your Discord role…</p>
-    <div id="trainerContent" hidden>
-      <p>Welcome to the Trainer area. Trainer resources and tools can be added here.</p>
-      <p id="roleText"></p>
-      <div class="actions"><a class="link" href="./home.html">← Back to Home</a></div>
-    </div>
-  </section>
+  <img src="./assets/wigwam-logo.webp" alt="WigWam">
+  <p class="kicker">WIGWAM · FRESH OFF THE GRILL!</p>
+  <h1>Temporarily offline</h1>
+  <p>Our website is temporarily unavailable while we carry out some work. Please check back soon.</p>
+  <footer>THANK YOU FOR YOUR PATIENCE</footer>
 </main>
-<script>
-(() => {
-  "use strict";
-  const API = "https://mztgimetelvfsctqytqj.supabase.co/functions/v1/wigwam-catering";
-  const PUBLIC_KEY = "sb_publishable_C_WY9FIK32q25OD3NYoKhQ_WPXV8SbU";
-  const TOKEN_KEY = "wigwamCateringAccessToken";
-  const EXPIRY_KEY = "wigwamCateringAccessExpiry";
-  const USER_KEY = "wigwamCateringUser";
-  const $ = id => document.getElementById(id);
-
-  async function request(payload) {
-    const response = await fetch(API, {
-      method:"POST",
-      headers:{"Content-Type":"application/json",apikey:PUBLIC_KEY},
-      body:JSON.stringify(payload),
-      cache:"no-store"
-    });
-    const data = await response.json().catch(()=>({}));
-    if (!response.ok) throw new Error(data.error || ("Catering service returned HTTP " + response.status));
-    return data;
-  }
-
-  function redirectToSignIn() {
-    sessionStorage.removeItem(TOKEN_KEY);
-    sessionStorage.removeItem(EXPIRY_KEY);
-    sessionStorage.removeItem(USER_KEY);
-    window.location.replace("./catering.html");
-  }
-
-  async function start() {
-    const token = sessionStorage.getItem(TOKEN_KEY) || "";
-    const expiry = Number(sessionStorage.getItem(EXPIRY_KEY) || "0");
-    if (!token || expiry <= Date.now()) {
-      redirectToSignIn();
-      return;
-    }
-    try {
-      const result = await request({action:"session",access_token:token});
-      const user = result.user;
-      if (!user || !(user.isTrainer || user.isManagement)) {
-        $("status").textContent = "Access denied. This area is restricted to members with the Trainer or Management Discord role.";
-        $("status").id = "accessDenied";
-        setTimeout(() => window.location.replace("./home.html"), 1800);
-        return;
-      }
-      sessionStorage.setItem(USER_KEY,JSON.stringify(user));
-      const roles = [];
-      if (user.isTrainer) roles.push("Trainer");
-      if (user.isManagement) roles.push("Management");
-      $("roleText").textContent = "Signed in as " + (user.displayName || "WigWam member") + " · " + roles.join(" · ");
-      $("status").textContent = "Access verified.";
-      $("trainerContent").hidden = false;
-    } catch (error) {
-      $("status").textContent = error.message + " Please sign in again.";
-      setTimeout(redirectToSignIn, 1800);
-    }
-  }
-
-  $("signOut").addEventListener("click",redirectToSignIn);
-  start();
-})();
-</script>
 </body>
 </html>
