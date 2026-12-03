@@ -234,6 +234,27 @@ body.page-order #employeeSection{display:none!important}
 <script src="./on-duty.js?v=3" defer></script>
 <script data-goatcounter="https://hodge5555.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<style id="wigwam-festive-theme">
+:root{--festive-green:#0b3828;--festive-deep:#061f18;--festive-red:#9f2634;--festive-gold:#e8c66a;--festive-cream:#fff9e9}
+html{scroll-behavior:smooth}
+body:not(.page-order){background:radial-gradient(ellipse at 50% -18%,rgba(36,120,78,.35),transparent 48%),radial-gradient(ellipse at 100% 35%,rgba(159,38,52,.13),transparent 38%),linear-gradient(145deg,#061f18,#071711 60%,#102c20)!important}
+body.page-order{background:radial-gradient(ellipse at 50% 0%,rgba(32,112,73,.13),transparent 52%),#f5f7f2!important}
+body:not(.page-order) header{background:rgba(4,28,20,.96)!important;border-bottom:1px solid rgba(232,198,106,.7)!important;box-shadow:0 8px 30px #0007}
+body:not(.page-order) main,body:not(.page-order) .panel,body:not(.page-order) section,body:not(.page-order) article,body:not(.page-order) .card{border-color:rgba(232,198,106,.28)}
+body:not(.page-order) .panel,body:not(.page-order) section,body:not(.page-order) article,body:not(.page-order) .card{box-shadow:0 12px 32px rgba(0,0,0,.2)}
+body.page-order header{background:linear-gradient(110deg,#fff 0%,#f4faf4 55%,#fff5f3 100%);border-bottom:3px solid #246342}
+body.page-order h1,body.page-order h2,body.page-order h3{color:#185b3b}
+body.page-order .panel{border-color:#c8ddce;box-shadow:0 9px 28px rgba(16,75,43,.09)}
+body.page-order button,body.page-order .btn,body.page-order input[type=submit]{border-color:#246342}
+a{transition:color .2s ease,filter .2s ease}
+button,.btn,input[type=submit]{transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shadow:0 5px 18px rgba(12,74,43,.18)}
+.wigwam-festive-ribbon{position:relative;z-index:3;text-align:center;padding:9px 14px;background:linear-gradient(90deg,#0b3828,#155b3c 48%,#8f2430);color:#fff8e8;font:800 12px/1.4 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;border-bottom:1px solid #e8c66a}
+.wigwam-festive-ribbon span{color:#f2d783}
+.wigwam-snow{position:fixed;top:-18px;z-index:9999;pointer-events:none;color:#fff;font-family:Arial,sans-serif;text-shadow:0 0 8px rgba(255,255,255,.75);animation:wigwam-snow-fall linear forwards;will-change:transform,opacity}
+@keyframes wigwam-snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate3d(var(--drift),110vh,0) rotate(300deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wigwam-snow{display:none!important}}
+</style>
 </head>
 <body class="page-order">
 <header><div class="head">
@@ -1437,6 +1458,15 @@ body.page-order #employeeSection{display:none!important}
     const handled = await completeCallback();
     if (!handled) await resumeSession();
   })();
+})();
+</script>
+<script id="wigwam-festive-effects">
+(()=>{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const ribbon=document.createElement('div');ribbon.className='wigwam-festive-ribbon';ribbon.innerHTML='❄ <span>WigWam Christmas Season</span> · Festive cheer served fresh · ❄';
+document.body.insertBefore(ribbon,document.body.firstChild);
+const flakes=['❄','❅','❆','✧'];let active=0;
+function snow(){if(active>65)return;const f=document.createElement('span');f.className='wigwam-snow';f.textContent=flakes[Math.floor(Math.random()*flakes.length)];f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*13)+'px';f.style.opacity=(.35+Math.random()*.6).toFixed(2);f.style.setProperty('--drift',(Math.random()*150-75)+'px');const duration=5+Math.random()*7;f.style.animationDuration=duration+'s';document.body.appendChild(f);active++;setTimeout(()=>{f.remove();active=Math.max(0,active-1)},duration*1000+200)}
+for(let i=0;i<22;i++)setTimeout(snow,i*110);setInterval(snow,260);
 })();
 </script>
 </body>
