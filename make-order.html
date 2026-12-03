@@ -240,6 +240,19 @@ body.page-order #employeeSection{display:none!important}
 
 
 
+
+/* Menu dropdown groups and festive snowfall interaction */
+.menu-section-dropdown{border-color:#806600;background:linear-gradient(145deg,#171717,#0d0d0d)}
+.menu-section-dropdown>.menu-section-heading{font-size:18px;padding:17px 18px}
+.menu-section-dropdown>.menu-section-heading>span:first-child{font-size:18px;letter-spacing:.01em}
+.menu-section-content{display:grid;gap:12px;padding:0 12px 12px}
+.festive-menu-dropdown>.menu-section-heading{color:#ffe7a1}
+.festive-menu-dropdown .menu-category-count{background:#332b12;color:#ffe7a1}
+.festive-subcategory{border-color:#4a421f}
+.snowflake{position:fixed;z-index:9999;top:-35px;pointer-events:none;color:#fff;text-shadow:0 0 8px #9bdcff,0 0 16px #fff;font-size:18px;animation:snowfall 1.9s ease-in forwards}
+@keyframes snowfall{to{transform:translate3d(var(--drift,30px),110vh,0) rotate(360deg);opacity:.12}}
+@media(max-width:650px){.menu-section-dropdown>.menu-section-heading{padding:14px}.menu-section-content{padding:0 7px 8px}}
+
 </style>
 <script src="./on-duty.js?v=3" defer></script>
 <script data-goatcounter="https://hodge5555.goatcounter.com/count"
@@ -299,6 +312,10 @@ body.page-order #employeeSection{display:none!important}
         <div class="unit-price-badge">$500 <small>per item</small></div>
       </div>
       <div class="menu-category-list">
+      <details class="menu-category menu-section-dropdown regular-menu-dropdown">
+        <summary class="menu-category-heading menu-section-heading"><span>Regular Menu</span><span class="menu-category-count">Existing menu</span></summary>
+        <div class="menu-section-content">
+
 
       <details class="menu-category" open>
         <summary class="menu-category-heading"><span>Pup Treats</span><span class="menu-category-count">2 items</span></summary>
@@ -634,6 +651,108 @@ body.page-order #employeeSection{display:none!important}
               </label>
             </div>
           </article>
+        </div>
+      </details>
+
+        </div>
+      </details>
+      <details class="menu-category menu-section-dropdown festive-menu-dropdown">
+        <summary class="menu-category-heading menu-section-heading"><span>Festive Menu ❄</span><span class="menu-category-count">7 items</span></summary>
+        <div class="menu-section-content">
+<details class="menu-category festive-subcategory">
+        <summary class="menu-category-heading"><span>Drinks</span><span class="menu-category-count">4 items</span></summary>
+        <div class="menu-item-grid">
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="peppermint-latte" aria-label="Select Peppermint Latte">
+              <span class="menu-item-copy"><strong>Peppermint Latte</strong><small>A festive peppermint latte</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-peppermint-latte">Qty
+                <input class="menu-qty" id="qty-peppermint-latte" data-item-id="peppermint-latte" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="xmas-hot-chocolate" aria-label="Select Xmas Hot Chocolate">
+              <span class="menu-item-copy"><strong>Xmas Hot Chocolate</strong><small>Rich hot chocolate with a Christmas twist</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-xmas-hot-chocolate">Qty
+                <input class="menu-qty" id="qty-xmas-hot-chocolate" data-item-id="xmas-hot-chocolate" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="winter-spiced-cranberry-lemonade" aria-label="Select Winter Spiced Cranberry Lemonade">
+              <span class="menu-item-copy"><strong>Winter Spiced Cranberry Lemonade</strong><small>Cranberry lemonade with warming winter spices</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-winter-spiced-cranberry-lemonade">Qty
+                <input class="menu-qty" id="qty-winter-spiced-cranberry-lemonade" data-item-id="winter-spiced-cranberry-lemonade" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="starry-night-sorbet" aria-label="Select Starry Night Sorbet">
+              <span class="menu-item-copy"><strong>Starry Night Sorbet</strong><small>A cool, sparkling festive sorbet</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-starry-night-sorbet">Qty
+                <input class="menu-qty" id="qty-starry-night-sorbet" data-item-id="starry-night-sorbet" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+        </div>
+      </details>
+<details class="menu-category festive-subcategory">
+        <summary class="menu-category-heading"><span>Food</span><span class="menu-category-count">3 items</span></summary>
+        <div class="menu-item-grid">
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="gingerbread-cookies" aria-label="Select Gingerbread Cookies">
+              <span class="menu-item-copy"><strong>Gingerbread Cookies</strong><small>Festive gingerbread cookies</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-gingerbread-cookies">Qty
+                <input class="menu-qty" id="qty-gingerbread-cookies" data-item-id="gingerbread-cookies" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="naughty-cookie" aria-label="Select Naughty Cookie">
+              <span class="menu-item-copy"><strong>Naughty Cookie</strong><small>A cheeky festive cookie</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-naughty-cookie">Qty
+                <input class="menu-qty" id="qty-naughty-cookie" data-item-id="naughty-cookie" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+          <article class="menu-item">
+            <label class="menu-item-pick">
+              <input class="menu-check" type="checkbox" value="nice-cookie" aria-label="Select Nice Cookie">
+              <span class="menu-item-copy"><strong>Nice Cookie</strong><small>A nice festive cookie</small></span>
+            </label>
+            <div class="menu-item-bottom">
+              <span class="menu-price">$500 each</span>
+              <label class="menu-quantity-label" for="qty-nice-cookie">Qty
+                <input class="menu-qty" id="qty-nice-cookie" data-item-id="nice-cookie" type="number" min="1" max="99" step="1" value="1" disabled>
+              </label>
+            </div>
+          </article>
+        </div>
+      </details>
         </div>
       </details>
       </div>
@@ -1400,6 +1519,23 @@ body.page-order #employeeSection{display:none!important}
     $("loginPanel").classList.remove("hidden");
     $("signIn").disabled = false;
     status("loginStatus","You have signed out.");
+  });
+
+
+  // A light snowfall sweeps across the page whenever a menu dropdown is clicked.
+  document.addEventListener("click",event=>{
+    if(!event.target.closest(".menu-section-heading,.festive-subcategory>.menu-category-heading")) return;
+    for(let i=0;i<18;i++){
+      const flake=document.createElement("span");
+      flake.className="snowflake";
+      flake.textContent=Math.random()>.5?"❄":"✻";
+      flake.style.left=(Math.random()*100)+"vw";
+      flake.style.fontSize=(12+Math.random()*13)+"px";
+      flake.style.animationDelay=(Math.random()*.35)+"s";
+      flake.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+      document.body.append(flake);
+      window.setTimeout(()=>flake.remove(),2500);
+    }
   });
 
   initialiseMenuBuilder();
