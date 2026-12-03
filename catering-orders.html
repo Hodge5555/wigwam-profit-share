@@ -789,6 +789,7 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
         menuSummary.append(menuList);
         menuSummary.append(el("div","order-menu-total",
           "Items: $" + Number(order.quote_total ?? 0).toLocaleString("en-US")
+            + " · December discount (" + Number(order.discount_percent ?? 0) + "%): -$" + Number(order.discount_amount ?? 0).toLocaleString("en-US")
             + " · Delivery: $" + Number(order.delivery_fee ?? 0).toLocaleString("en-US")
             + " · Total: $" + Number(order.order_total ?? order.quote_total ?? 0).toLocaleString("en-US")));
         card.append(menuSummary);
