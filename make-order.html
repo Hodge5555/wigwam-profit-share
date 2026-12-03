@@ -253,6 +253,24 @@ body.page-order #employeeSection{display:none!important}
 @keyframes snowfall{to{transform:translate3d(var(--drift,30px),110vh,0) rotate(360deg);opacity:.12}}
 @media(max-width:650px){.menu-section-dropdown>.menu-section-heading{padding:14px}.menu-section-content{padding:0 7px 8px}}
 
+
+/* Festive promotion, button transitions and heavier snowfall */
+.festive-offer-banner{position:relative;overflow:hidden;margin:18px auto 20px;padding:16px 20px;max-width:1100px;border:1px solid #d8b94f;border-radius:14px;background:linear-gradient(105deg,#182b22,#101010 48%,#4b171c);color:#fff4c8;text-align:center;box-shadow:0 7px 24px #0005}
+.festive-offer-banner:before,.festive-offer-banner:after{content:"❄";position:absolute;color:#fff;opacity:.45;font-size:28px;animation:offer-flurry 5s linear infinite}
+.festive-offer-banner:before{left:8%;top:-4px}.festive-offer-banner:after{right:9%;bottom:-7px;animation-delay:-2.5s}
+.festive-offer-banner strong{display:block;color:#ffe18a;font-size:clamp(19px,3vw,26px);letter-spacing:.04em}
+.festive-offer-banner span{display:block;margin-top:4px;font-size:13px}
+button,.btn,.menu-section-heading{transition:transform .28s ease,box-shadow .3s ease,filter .3s ease,background-position .5s ease}
+button:not(:disabled):hover,.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 0 1px #f5d778,0 0 18px #d7ad4380}
+button:not(:disabled):active,.btn:active{transform:scale(.97)}
+#submitOrder{position:relative;overflow:hidden;background:linear-gradient(110deg,#a77b19,#e6c45d,#9b202b,#a77b19);background-size:260% 100%;animation:festive-button-glow 5s ease-in-out infinite}
+#submitOrder:hover{background-position:100% 0;box-shadow:0 0 8px #f3d77c,0 0 24px #d8a63c}
+.menu-section-heading:hover{box-shadow:inset 0 0 0 1px #e2c45f,0 0 14px #d8b44b55}
+.snowflake{font-size:22px;text-shadow:0 0 10px #b9e8ff,0 0 22px #fff;animation-name:snowfall;animation-timing-function:linear}
+@keyframes offer-flurry{0%{transform:translate3d(0,-8px,0) rotate(0);opacity:0}25%{opacity:.7}100%{transform:translate3d(18px,45px,0) rotate(240deg);opacity:0}}
+@keyframes festive-button-glow{0%,100%{background-position:0% 50%;box-shadow:0 0 8px #d5ae4c55}50%{background-position:100% 50%;box-shadow:0 0 17px #d5ae4c99}}
+@media(prefers-reduced-motion:reduce){.festive-offer-banner:before,.festive-offer-banner:after,#submitOrder{animation:none!important}button,.btn,.menu-section-heading{transition:none!important}}
+
 </style>
 <script src="./on-duty.js?v=3" defer></script>
 <script data-goatcounter="https://hodge5555.goatcounter.com/count"
@@ -1522,19 +1540,21 @@ body.page-order #employeeSection{display:none!important}
   });
 
 
-  // A light snowfall sweeps across the page whenever a menu dropdown is clicked.
+  // A fuller burst of snow sweeps across the page on menu interaction.
   document.addEventListener("click",event=>{
     if(!event.target.closest(".menu-section-heading,.festive-subcategory>.menu-category-heading")) return;
-    for(let i=0;i<18;i++){
+    for(let i=0;i<65;i++){
       const flake=document.createElement("span");
       flake.className="snowflake";
-      flake.textContent=Math.random()>.5?"❄":"✻";
+      flake.setAttribute("aria-hidden","true");
+      flake.textContent=Math.random()>.25?"❄":"✻";
       flake.style.left=(Math.random()*100)+"vw";
-      flake.style.fontSize=(12+Math.random()*13)+"px";
-      flake.style.animationDelay=(Math.random()*.35)+"s";
-      flake.style.setProperty("--drift",((Math.random()-.5)*180)+"px");
+      flake.style.fontSize=(12+Math.random()*19)+"px";
+      flake.style.animationDuration=(2.1+Math.random()*2.2)+"s";
+      flake.style.animationDelay=(Math.random()*.9)+"s";
+      flake.style.setProperty("--drift",((Math.random()-.5)*260)+"px");
       document.body.append(flake);
-      window.setTimeout(()=>flake.remove(),2500);
+      window.setTimeout(()=>flake.remove(),4500);
     }
   });
 
