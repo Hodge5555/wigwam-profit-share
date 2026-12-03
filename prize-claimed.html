@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b13">
+<title>WigWam · Confirm Prize Collection</title>
+<style>
+:root{color-scheme:dark;--gold:#e8c66a;--cream:#fff9e9;--muted:#c8c0aa}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0,rgba(36,120,78,.3),transparent 50%),linear-gradient(145deg,#061f18,#071711 65%,#102c20);color:var(--cream);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
+.panel{width:min(100%,560px);padding:30px 24px;border:1px solid #8a7131;border-radius:20px;background:linear-gradient(145deg,#191a16,#0d1510);box-shadow:0 22px 60px #0009;text-align:center}
+.brand{color:var(--gold);font-weight:1000;letter-spacing:.15em;font-size:12px}
+h1{margin:12px 0 8px;color:var(--gold);font-size:clamp(27px,6vw,38px);line-height:1.1}
+p{color:var(--muted);margin:8px 0 20px}
+button,.link{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(120deg,#ffe36a,#d79e00);color:#171000;font-weight:950;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.status{min-height:28px;margin:16px 0 0;color:#f2d783;font-weight:750}
+.status.error{color:#ffaaa2}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main class="panel">
+<div class="brand">WIGWAM · PRIZE WHEEL</div>
+<h1>🎁 Confirm prize collection</h1>
+<p id="intro">Employee confirmation for a WigWam prize wheel winner.</p>
+<div id="signin" class="hidden"><a class="link" href="./catering.html">Sign in with Discord</a><p>After signing in, return to the winner announcement in Discord and press the collection button again.</p></div>
+<button id="claim" class="hidden" disabled>✅ Mark prize as claimed</button>
+<div id="status" class="status" role="status" aria-live="polite">Checking your WigWam staff access…</div>
+<p><a href="./home.html" style="color:var(--gold)">Back to WigWam home</a></p>
+</main>
+<script>
+(()=> {
+  "use strict";
+  const API="https://mztgimetelvfsctqytqj.supabase.co/functions/v1/wigwam-catering";
+  const PUBLIC_KEY="sb_publishable_C_WY9FIK32q25OD3NYoKhQ_WPXV8SbU";
+  const tokenKey="wigwamCateringAccessToken";
+  const expiryKey="wigwamCateringAccessExpiry";
+  const params=new URLSearchParams(location.search);
+  const spinId=params.get("spin")||"";
+  const status=document.getElementById("status");
+  const claim=document.getElementById("claim");
+  const signin=document.getElementById("signin");
+  const intro=document.getElementById("intro");
+  const setStatus=(message,error=false)=>{status.textContent=message;status.classList.toggle("error",error)};
+  async function call(payload){
+    const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json",apikey:PUBLIC_KEY},body:JSON.stringify(payload),cache:"no-store"});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"The WigWam service could not complete this request.");
+    return data;
+  }
+  async function start(){
+    if(!/^[0-9a-f-]{36}$/i.test(spinId)){setStatus("This prize collection link is invalid.",true);return}
+    const token=sessionStorage.getItem(tokenKey)||"";
+    const expiry=Number(sessionStorage.getItem(expiryKey)||"0");
+    if(!token||expiry<=Date.now()){signin.classList.remove("hidden");setStatus("Please sign in with a WigWam Employee or Management account to continue.");return}
+    try{
+      const result=await call({action:"session",access_token:token});
+      const user=result.user;
+      if(!user||(!user.isEmployee&&!user.isManagement)){setStatus("Only WigWam Employees or Management can record prize collection.",true);return}
+      intro.textContent="Signed in as "+(user.displayName||"WigWam staff")+". Confirm once the winner has collected their prize.";
+      claim.classList.remove("hidden");
+      claim.disabled=false;
+      setStatus("Staff access confirmed. Ready to record collection.");
+    }catch(error){
+      signin.classList.remove("hidden");
+      setStatus(error.message,true);
+    }
+  }
+  claim.addEventListener("click",async()=>{
+    const token=sessionStorage.getItem(tokenKey)||"";
+    claim.disabled=true;
+    setStatus("Saving collection status…");
+    try{
+      const result=await call({action:"prize_wheel_claimed",access_token:token,spin_id:spinId});
+      claim.textContent="✅ Prize claimed";
+      setStatus(result.already_claimed
+        ?"This prize was already marked as collected by "+(result.claimed_by||"another employee")+"."
+        :"Prize marked as collected. The Discord winner embed has been updated.");
+    }catch(error){
+      claim.disabled=false;
+      setStatus(error.message,true);
+    }
+  });
+  start();
+})();
+</script>
+</body>
+</html>
