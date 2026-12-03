@@ -975,15 +975,46 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
 </script>
 
 <script id="wigwam-festive-effects">
-(()=>{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const ribbon=document.createElement('div');ribbon.className='wigwam-festive-ribbon';ribbon.innerHTML='❄ <span>WigWam Christmas Season</span> · Festive cheer served fresh · ❄';
-document.body.insertBefore(ribbon,document.body.firstChild);
-const lights=document.createElement('div');lights.className='wigwam-light-strand';lights.setAttribute('aria-hidden','true');
-for(let i=0;i<28;i++){const bulb=document.createElement('i');bulb.className='wigwam-bulb';bulb.style.setProperty('--delay',(Math.random()*1.8).toFixed(2)+'s');lights.appendChild(bulb)}
-ribbon.insertAdjacentElement('afterend',lights);
-const flakes=['❄','❅','❆','✧'];let active=0;
-function snow(){if(active>65)return;const f=document.createElement('span');f.className='wigwam-snow';f.textContent=flakes[Math.floor(Math.random()*flakes.length)];f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*13)+'px';f.style.opacity=(.35+Math.random()*.6).toFixed(2);f.style.setProperty('--drift',(Math.random()*150-75)+'px');const duration=5+Math.random()*7;f.style.animationDuration=duration+'s';document.body.appendChild(f);active++;setTimeout(()=>{f.remove();active=Math.max(0,active-1)},duration*1000+200)}
-for(let i=0;i<22;i++)setTimeout(snow,i*110);setInterval(snow,260);
+(()=> {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.querySelector('.wigwam-festive-ribbon')) {
+    const ribbon=document.createElement('div');
+    ribbon.className='wigwam-festive-ribbon';
+    ribbon.setAttribute('role','note');
+    ribbon.textContent='❄ WigWam Christmas Season · Festive cheer served fresh · ❄';
+    document.body.insertBefore(ribbon,document.body.firstChild);
+  }
+  if (!document.querySelector('.wigwam-light-strand')) {
+    const lights=document.createElement('div');
+    lights.className='wigwam-light-strand';
+    lights.setAttribute('aria-hidden','true');
+    for(let i=0;i<28;i++){
+      const bulb=document.createElement('i');
+      bulb.className='wigwam-bulb';
+      bulb.style.setProperty('--delay',(i*.13%1.8).toFixed(2)+'s');
+      lights.appendChild(bulb);
+    }
+    const ribbon=document.querySelector('.wigwam-festive-ribbon');
+    ribbon.insertAdjacentElement('afterend',lights);
+  }
+  if(reducedMotion)return;
+  const flakes=['❄','❅','❆','✧'];let active=0;
+  function snow(){
+    if(active>65)return;
+    const f=document.createElement('span');
+    f.className='wigwam-snow';
+    f.textContent=flakes[Math.floor(Math.random()*flakes.length)];
+    f.style.left=Math.random()*100+'vw';
+    f.style.fontSize=(10+Math.random()*13)+'px';
+    f.style.opacity=(.35+Math.random()*.6).toFixed(2);
+    f.style.setProperty('--drift',(Math.random()*150-75)+'px');
+    const duration=5+Math.random()*7;
+    f.style.animationDuration=duration+'s';
+    document.body.appendChild(f);active++;
+    setTimeout(()=>{f.remove();active=Math.max(0,active-1)},duration*1000+200);
+  }
+  for(let i=0;i<22;i++)setTimeout(snow,i*110);
+  setInterval(snow,260);
 })();
 </script>
 </body>
