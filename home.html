@@ -146,6 +146,12 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
       <p id="trainerDescription">Open the Trainer area for training resources and guidance.</p>
       <span class="action" id="trainerAction">Open Trainer area →</span>
     </a>
+    <a class="tile hidden" id="prizeWheel" href="./prize-wheel.html">
+      <span class="icon" aria-hidden="true">🎡</span>
+      <h2>Prize wheel</h2>
+      <p>Spin for a WigWam prize. Every customer gets one spin every 24 hours.</p>
+      <span class="action">Spin the prize wheel →</span>
+    </a>
     <a class="tile hidden" id="secretSanta" href="./secret-santa.html">
       <span class="icon" aria-hidden="true">🎅</span>
       <h2>Secret Santa</h2>
@@ -233,6 +239,7 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
       setTileVisibility("cateringOrders",isStaff);
       setTileVisibility("restaurantManagement",Boolean(user.isManagement));
       setTileVisibility("secretSanta",Boolean(user.isEmployee));
+      setTileVisibility("prizeWheel",Boolean(user.isCustomer));
 
       // Trainer access is limited to Trainer and Management; Employees see a locked tile.
       const canUseTrainer = Boolean(user.isTrainer || user.isManagement);
