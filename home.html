@@ -239,7 +239,7 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
       setTileVisibility("cateringOrders",isStaff);
       setTileVisibility("restaurantManagement",Boolean(user.isManagement));
       setTileVisibility("secretSanta",Boolean(user.isEmployee));
-      setTileVisibility("prizeWheel",Boolean(user.isCustomer));
+      setTileVisibility("prizeWheel",Boolean(user.isCustomer || user.isEmployee || user.isManagement || user.isTrainer));
 
       // Trainer access is limited to Trainer and Management; Employees see a locked tile.
       const canUseTrainer = Boolean(user.isTrainer || user.isManagement);
