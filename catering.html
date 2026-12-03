@@ -248,6 +248,19 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
 .wigwam-snow{position:fixed;top:-18px;z-index:9999;pointer-events:none;color:#fff;font-family:Arial,sans-serif;text-shadow:0 0 8px rgba(255,255,255,.75);animation:wigwam-snow-fall linear forwards;will-change:transform,opacity}
 @keyframes wigwam-snow-fall{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate3d(var(--drift),110vh,0) rotate(300deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.wigwam-snow{display:none!important}}
+
+/* Christmas fairy lights: responsive strand across every page */
+.wigwam-light-strand{position:relative;z-index:5;display:flex;align-items:flex-start;justify-content:space-around;gap:clamp(7px,2vw,22px);height:31px;padding:0 clamp(10px,4vw,42px);overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent)}
+.wigwam-light-strand:before{content:"";position:absolute;left:0;right:0;top:4px;height:12px;border-top:2px solid #7d806b;border-radius:50% 50% 0 0;opacity:.85}
+.wigwam-bulb{position:relative;z-index:1;display:block;width:10px;height:14px;margin-top:7px;border-radius:48% 48% 55% 55%;background:var(--bulb);box-shadow:0 0 5px 2px var(--bulb),0 0 13px 4px var(--glow);animation:wigwam-bulb-glow 1.8s ease-in-out infinite alternate;animation-delay:var(--delay);transform-origin:top center}
+.wigwam-bulb:before{content:"";position:absolute;width:5px;height:4px;left:2.5px;top:-3px;border-radius:2px 2px 0 0;background:#777b6d}
+.wigwam-bulb:nth-child(4n+1){--bulb:#ff4b55;--glow:#ff3348}
+.wigwam-bulb:nth-child(4n+2){--bulb:#4dff9a;--glow:#20ed80}
+.wigwam-bulb:nth-child(4n+3){--bulb:#ffe36a;--glow:#ffd000}
+.wigwam-bulb:nth-child(4n){--bulb:#69c7ff;--glow:#27aaff}
+@keyframes wigwam-bulb-glow{from{filter:brightness(.72);opacity:.78}to{filter:brightness(1.35);opacity:1}}
+@media(prefers-reduced-motion:reduce){.wigwam-bulb{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1306,10 +1319,14 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
   })();
 })();
 </script>
+
 <script id="wigwam-festive-effects">
 (()=>{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 const ribbon=document.createElement('div');ribbon.className='wigwam-festive-ribbon';ribbon.innerHTML='❄ <span>WigWam Christmas Season</span> · Festive cheer served fresh · ❄';
 document.body.insertBefore(ribbon,document.body.firstChild);
+const lights=document.createElement('div');lights.className='wigwam-light-strand';lights.setAttribute('aria-hidden','true');
+for(let i=0;i<28;i++){const bulb=document.createElement('i');bulb.className='wigwam-bulb';bulb.style.setProperty('--delay',(Math.random()*1.8).toFixed(2)+'s');lights.appendChild(bulb)}
+ribbon.insertAdjacentElement('afterend',lights);
 const flakes=['❄','❅','❆','✧'];let active=0;
 function snow(){if(active>65)return;const f=document.createElement('span');f.className='wigwam-snow';f.textContent=flakes[Math.floor(Math.random()*flakes.length)];f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*13)+'px';f.style.opacity=(.35+Math.random()*.6).toFixed(2);f.style.setProperty('--drift',(Math.random()*150-75)+'px');const duration=5+Math.random()*7;f.style.animationDuration=duration+'s';document.body.appendChild(f);active++;setTimeout(()=>{f.remove();active=Math.max(0,active-1)},duration*1000+200)}
 for(let i=0;i<22;i++)setTimeout(snow,i*110);setInterval(snow,260);
