@@ -318,8 +318,63 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
 @media(prefers-reduced-motion:reduce){.wigwam-bulb{animation:none}}
 
 </style>
+
+<style id="wigwam-side-discount-banners">
+/* Tall December offer banners sit in the empty side gutters on wide screens. */
+.wigwam-side-offer{
+  position:fixed;z-index:30;top:50%;transform:translateY(-50%);
+  width:112px;min-height:390px;max-height:calc(100vh - 170px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:22px 12px;text-align:center;overflow:hidden;
+  color:#fff4d2;text-decoration:none;
+  border:1px solid #e8c66a;border-radius:16px;
+  background:linear-gradient(160deg,#0b3828 0%,#101712 48%,#8e202d 100%);
+  box-shadow:0 12px 36px #0009,inset 0 0 0 4px #e8c66a18,0 0 22px #d6ad4350;
+}
+.wigwam-side-offer.left{left:22px}
+.wigwam-side-offer.right{right:22px}
+.wigwam-side-offer:before,.wigwam-side-offer:after{
+  content:"✦";position:absolute;color:#f6dc91;font-size:25px;opacity:.72;
+}
+.wigwam-side-offer:before{top:13px;left:14px}
+.wigwam-side-offer:after{bottom:13px;right:14px}
+.wigwam-side-offer .offer-spark{font-size:24px;color:#f4d77e;line-height:1}
+.wigwam-side-offer .offer-percent{font-size:36px;line-height:.98;font-weight:1000;letter-spacing:-.06em;color:#ffe17a;text-shadow:0 3px 14px #e6b83355}
+.wigwam-side-offer .offer-off{font-size:17px;font-weight:1000;letter-spacing:.16em;color:#fff}
+.wigwam-side-offer .offer-rule{width:48px;height:1px;background:#e8c66a;opacity:.8}
+.wigwam-side-offer .offer-copy{font-size:12px;line-height:1.55;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+.wigwam-side-offer .offer-foot{font-size:10px;line-height:1.4;color:#f1dca4;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:1500px){.wigwam-side-offer{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ .wigwam-side-offer{animation:side-offer-glow 4.5s ease-in-out infinite}
+ @keyframes side-offer-glow{0%,100%{box-shadow:0 12px 36px #0009,inset 0 0 0 4px #e8c66a18,0 0 15px #d6ad4330}50%{box-shadow:0 12px 36px #0009,inset 0 0 0 4px #e8c66a25,0 0 28px #d6ad4370}}
+}
+</style>
+
 </head>
 <body class="page-order">
+
+<aside class="wigwam-side-offer left" aria-label="15 percent off December catering offer">
+  <span class="offer-spark" aria-hidden="true">✧</span>
+  <span class="offer-copy">A little festive treat</span>
+  <span class="offer-percent">15%</span>
+  <span class="offer-off">OFF</span>
+  <span class="offer-rule" aria-hidden="true"></span>
+  <span class="offer-copy">Your catering order</span>
+  <span class="offer-foot">December offer</span>
+  <span class="offer-spark" aria-hidden="true">❄</span>
+</aside>
+<aside class="wigwam-side-offer right" aria-label="15 percent off December catering offer">
+  <span class="offer-spark" aria-hidden="true">✧</span>
+  <span class="offer-copy">A little festive treat</span>
+  <span class="offer-percent">15%</span>
+  <span class="offer-off">OFF</span>
+  <span class="offer-rule" aria-hidden="true"></span>
+  <span class="offer-copy">Your catering order</span>
+  <span class="offer-foot">December offer</span>
+  <span class="offer-spark" aria-hidden="true">❄</span>
+</aside>
+
 <header><div class="head">
   <div class="brand-lockup">
     <img src="./assets/wigwam-logo.webp" alt="WigWam burger logo" width="140" height="93">
