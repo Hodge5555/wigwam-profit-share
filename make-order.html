@@ -1199,8 +1199,9 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
     const promoActive = Date.now() < Date.parse("2027-01-01T00:00:00.000Z");
     const discountPercent = promoActive ? 15 : 0;
     const discountAmount = Number((itemsSubtotal * discountPercent / 100).toFixed(2));
-    const deliveryFee = getFulfilmentMethod() === "delivery" ? 100 : 0;
-    const total = itemsSubtotal - discountAmount + deliveryFee;
+    const discountedSubtotal = itemsSubtotal - discountAmount;
+    const deliveryFee = getFulfilmentMethod() === "delivery" ? Number((discountedSubtotal * 0.05).toFixed(2)) : 0;
+    const total = discountedSubtotal + deliveryFee;
     $("quoteItemCount").textContent = count + (count === 1 ? " item selected" : " items selected");
     $("quoteTotal").textContent = "$" + total.toLocaleString("en-US");
     $("quoteBreakdown").textContent = "Items: $" + itemsSubtotal.toLocaleString("en-US")
