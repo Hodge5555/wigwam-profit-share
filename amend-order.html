@@ -1047,11 +1047,15 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
     const selected = getSelectedMenuItems();
     const count = selected.reduce((sum,item) => sum + (Number.isInteger(item.quantity) && item.quantity > 0 ? item.quantity : 0),0);
     const itemsSubtotal = count * 500;
+    const promoActive = Date.now() < Date.parse("2027-01-01T00:00:00.000Z");
+    const discountPercent = promoActive ? 15 : 0;
+    const discountAmount = Number((itemsSubtotal * discountPercent / 100).toFixed(2));
     const deliveryFee = getFulfilmentMethod() === "delivery" ? 100 : 0;
-    const total = itemsSubtotal + deliveryFee;
+    const total = itemsSubtotal - discountAmount + deliveryFee;
     $("quoteItemCount").textContent = count + (count === 1 ? " item selected" : " items selected");
     $("quoteTotal").textContent = "$" + total.toLocaleString("en-US");
     $("quoteBreakdown").textContent = "Items: $" + itemsSubtotal.toLocaleString("en-US")
+      + (discountPercent ? " · December discount (15%): -$" + discountAmount.toLocaleString("en-US") : "")
       + " · Delivery: $" + deliveryFee.toLocaleString("en-US");
     if (!selected.length) {
       $("quoteSummary").textContent = "Choose items from the menu to build your quote.";
@@ -1261,6 +1265,7 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
         menuSummary.append(menuList);
         menuSummary.append(el("div","order-menu-total",
           "Items: $" + Number(order.quote_total ?? 0).toLocaleString("en-US")
+            + " · December discount (" + Number(order.discount_percent ?? 0) + "%): -$" + Number(order.discount_amount ?? 0).toLocaleString("en-US")
             + " · Delivery: $" + Number(order.delivery_fee ?? 0).toLocaleString("en-US")
             + " · Total: $" + Number(order.order_total ?? order.quote_total ?? 0).toLocaleString("en-US")));
         card.append(menuSummary);
