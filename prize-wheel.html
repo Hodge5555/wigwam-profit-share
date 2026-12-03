@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070707">
+<title>WigWam · Prize Wheel</title>
+<style>
+:root{color-scheme:dark;--black:#070707;--panel:#151515;--gold:#ffd000;--gold2:#ffe36a;--white:#f8f5e8;--muted:#b8b3a4;--line:#65520b}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;background:var(--black);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% 0,rgba(255,208,0,.17),transparent 48%),#070707}
+header{border-bottom:1px solid #776000;background:#050505ed}
+.top{max-width:1000px;margin:auto;padding:17px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-weight:900;letter-spacing:.08em;color:var(--gold);font-size:1.1rem}
+a{color:var(--gold2)}
+main{max-width:900px;margin:30px auto;padding:0 18px 50px}
+.panel{background:linear-gradient(145deg,#191919,#0d0d0d);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 60px #0009;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.2rem);margin:5px 0 8px;color:var(--gold)}
+.sub{color:var(--muted);margin:0 auto 20px;max-width:620px;line-height:1.55}
+.wheel-wrap{width:min(82vw,430px);aspect-ratio:1;margin:20px auto 24px;position:relative;filter:drop-shadow(0 12px 20px #000b)}
+#wheel{width:100%;height:100%;display:block;border-radius:50%;transition:transform 5.2s cubic-bezier(.12,.72,.12,1);border:9px solid #d5a900;box-shadow:inset 0 0 0 5px #fff2,0 0 0 4px #2b2200}
+.pointer{position:absolute;z-index:2;top:-13px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:0;border-bottom:38px solid #fff3a0;filter:drop-shadow(0 3px 3px #000)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0a6,#d49c00 65%,#725100);border:5px solid #fff0a6;box-shadow:0 2px 12px #000b;display:grid;place-items:center;color:#241900;font-size:1.7rem;font-weight:1000;z-index:1}
+button{border:0;border-radius:999px;padding:15px 32px;background:linear-gradient(120deg,#ffe36a,#d79e00);color:#171000;font-weight:950;font-size:1.05rem;cursor:pointer;box-shadow:0 8px 22px #d79e0040}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.status{min-height:30px;margin:15px auto 4px;color:var(--gold2);font-weight:700;line-height:1.5}
+.result{display:none;margin:16px auto 0;padding:16px;border:1px solid #a98518;background:#211b08;border-radius:14px;max-width:560px}
+.result strong{display:block;font-size:1.55rem;color:var(--gold);margin-top:5px}
+.small{font-size:.88rem;color:var(--muted);margin-top:20px;line-height:1.5}
+.prizes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0;max-width:680px}
+.prizes span{border:1px solid #51420f;background:#101010;padding:7px 11px;border-radius:999px;color:#e9dfbd;font-size:.85rem}
+@media(max-width:520px){.panel{padding:19px 12px}.wheel-wrap{width:min(88vw,370px)}.hub{width:62px;height:62px}}
+@media(prefers-reduced-motion:reduce){#wheel{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">WIGWAM · PRIZE WHEEL</div><a href="./home.html">← Back to home</a></div></header>
+<main>
+<section class="panel">
+<h1>🎡 Spin to Win!</h1>
+<p class="sub">Try your luck on the WigWam prize wheel. Every customer gets one spin every 24 hours. Your result will be announced in our Discord winners channel.</p>
+<div class="wheel-wrap">
+<div class="pointer" aria-hidden="true"></div>
+<canvas id="wheel" width="900" height="900" aria-label="Prize wheel showing seven possible prizes"></canvas>
+<div class="hub" aria-hidden="true">W</div>
+</div>
+<button id="spinButton" disabled>Loading your wheel…</button>
+<div class="status" id="status" role="status" aria-live="polite">Checking your customer account…</div>
+<div class="result" id="result"><span>🎉 Your prize</span><strong id="prizeText"></strong><p id="announcementText"></p></div>
+<div class="prizes" aria-label="Possible prizes">
+<span>Free 10x10</span><span>Free 5x5</span><span>Free 20x20</span><span>Free pocket plushie</span><span>$2000</span><span>Better luck next time</span><span>50% off your next order</span>
+</div>
+<p class="small">One spin per customer every 24 hours. Spins are checked and recorded securely on the WigWam server; refreshing the page will not reset your allowance.</p>
+</section>
+</main>
+<script>
+(() => {
+"use strict";
+const API="https://mztgimetelvfsctqytqj.supabase.co/functions/v1/wigwam-catering";
+const PUBLIC_KEY="sb_publishable_C_WY9FIK32q25OD3NYoKhQ_WPXV8SbU";
+const TOKEN_KEY="wigwamCateringAccessToken", EXPIRY_KEY="wigwamCateringAccessExpiry";
+const prizes=["free 10x10","free 5x5","free 20x20","free pocket plushie","$2000","better luck next time","50% off your next order"];
+const colors=["#bd202b","#1c6948","#d49b08","#245b86","#9b3e80","#4d4d4d","#a35b19"];
+const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d"),button=document.getElementById("spinButton"),status=document.getElementById("status");
+let busy=false,canSpin=false;
+function drawWheel(){
+ const cx=450,cy=450,r=435,step=Math.PI*2/prizes.length;
+ ctx.clearRect(0,0,900,900);
+ prizes.forEach((p,i)=>{
+  const start=-Math.PI/2+i*step,end=start+step;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,start,end);ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
+  ctx.strokeStyle="#f7d96b";ctx.lineWidth=5;ctx.stroke();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(start+step/2);ctx.textAlign="right";ctx.textBaseline="middle";
+  ctx.fillStyle="#fff";ctx.shadowColor="#000";ctx.shadowBlur=7;ctx.font="bold 31px system-ui";
+  const labels=["FREE 10x10","FREE 5x5","FREE 20x20","POCKET PLUSHIE","$2000","BETTER LUCK!","50% OFF NEXT"];
+  ctx.fillText(labels[i],r-35,0,290);ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(cx,cy,r-5,0,Math.PI*2);ctx.strokeStyle="#ffe58a";ctx.lineWidth=9;ctx.stroke();
+}
+drawWheel();
+async function request(payload){
+ const response=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":PUBLIC_KEY,"Authorization":"Bearer "+PUBLIC_KEY},body:JSON.stringify({...payload,access_token:sessionStorage.getItem(TOKEN_KEY)||""})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"The prize wheel could not be reached. Please try again.");
+ return data;
+}
+function redirectLogin(){sessionStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(EXPIRY_KEY);window.location.replace("./catering.html");}
+function showCooldown(nextAt){
+ const next=new Date(nextAt);
+ const update=()=>{const ms=Math.max(0,next.getTime()-Date.now());if(ms<=0){canSpin=true;button.disabled=false;button.textContent="🎡 Spin the wheel";status.textContent="Your next spin is ready!";return;}const hrs=Math.floor(ms/3600000),mins=Math.floor(ms%3600000/60000),secs=Math.floor(ms%60000/1000);status.textContent="You’ve already spun today. Next spin in "+hrs+"h "+mins+"m "+secs+"s.";};
+ update();if(next.getTime()>Date.now()){const tick=()=>{if(!busy&&next.getTime()>Date.now())update();};setInterval(tick,1000);}
+}
+async function initialise(){
+ const token=sessionStorage.getItem(TOKEN_KEY)||"",expiry=Number(sessionStorage.getItem(EXPIRY_KEY)||"0");
+ if(!token||expiry<=Date.now()){redirectLogin();return;}
+ try{
+  const state=await request({action:"prize_wheel_status"});
+  if(state.can_spin){canSpin=true;button.disabled=false;button.textContent="🎡 Spin the wheel";status.textContent="You’re ready! Good luck."; }
+  else{button.disabled=true;button.textContent="Come back later";showCooldown(state.next_spin_at);}
+ }catch(error){status.textContent=error.message;if(/sign in|session|customer/i.test(error.message))setTimeout(redirectLogin,1800);}
+}
+button.addEventListener("click",async()=>{
+ if(busy||!canSpin)return;
+ busy=true;canSpin=false;button.disabled=true;button.textContent="Spinning…";status.textContent="The wheel is spinning…";
+ try{
+  const data=await request({action:"prize_wheel_spin"});
+  const index=prizes.indexOf(data.prize);
+  if(index<0)throw new Error("The server returned an unknown prize. Please contact Management.");
+  const step=360/prizes.length;
+  const target=((360-(index+.5)*step)%360+360)%360;
+  const current=((Number((getComputedStyle(canvas).transform.match(/matrix\(([^)]+)/)||[])[1]?.split(",")[0])||1)); // visual rotation is reset below
+  canvas.style.transition="none";canvas.style.transform="rotate(0deg)";void canvas.offsetWidth;
+  canvas.style.transition="transform 5.2s cubic-bezier(.12,.72,.12,1)";
+  canvas.style.transform="rotate("+(360*7+target)+"deg)";
+  await new Promise(resolve=>setTimeout(resolve,5300));
+  canvas.style.transition="none";canvas.style.transform="rotate("+target+"deg)";
+  document.getElementById("prizeText").textContent=data.prize;
+  document.getElementById("announcementText").textContent=data.discord_posted?"Your win has been posted in the WigWam Discord winners channel.":(data.message||"Your prize is saved, but the Discord announcement could not be posted.");
+  document.getElementById("result").style.display="block";
+  status.textContent="Spin complete!";
+  if(data.next_spin_at)showCooldown(data.next_spin_at);
+  button.disabled=true;button.textContent="Come back in 24 hours";
+ }catch(error){
+  status.textContent=error.message;
+  try{const state=await request({action:"prize_wheel_status"});if(state.can_spin){canSpin=true;button.disabled=false;button.textContent="🎡 Try again";}else{showCooldown(state.next_spin_at);}}
+  catch{button.textContent="Try again";button.disabled=false;canSpin=true;}
+ }finally{busy=false;}
+});
+initialise();
+})();
+</script>
+</body>
+</html>
