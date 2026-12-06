@@ -157,7 +157,37 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
     .replace(/<body([^>]*)>/i, (match, attrs) => match + brandHeader);
 
   if (!branded.includes('src="./assets/wigwam-logo.webp"')) throw new Error("Could not integrate the WigWam logo.");
-  document.open();document.write(branded);document.close();
+  const employeeTextFix = `<style id="wigwam-saved-employee-contrast">
+    /* Saved employee records are light cards in the management database. */
+    .wigwam-saved-employee-row{background:#171717!important;color:#f8f5e8!important;border:1px solid #514622!important}
+    .wigwam-saved-employee-row *:not(button){color:#f8f5e8!important;-webkit-text-fill-color:#f8f5e8!important}
+    .wigwam-saved-employee-row button{color:#111!important;-webkit-text-fill-color:#111!important}
+  </style>
+  <script id="wigwam-fix-saved-employee-contrast">
+  (function(){
+    function fixSavedEmployeeRows(){
+      document.querySelectorAll("button").forEach(function(editButton){
+        if((editButton.textContent||"").trim().toLowerCase()!=="edit") return;
+        var row=editButton.parentElement;
+        while(row && row!==document.body){
+          var hasDelete=Array.from(row.querySelectorAll("button")).some(function(b){
+            return (b.textContent||"").trim().toLowerCase()==="delete";
+          });
+          if(hasDelete) break;
+          row=row.parentElement;
+        }
+        if(row && row!==document.body){
+          row.classList.add("wigwam-saved-employee-row");
+        }
+      });
+    }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fixSavedEmployeeRows);
+    else fixSavedEmployeeRows();
+    new MutationObserver(fixSavedEmployeeRows).observe(document.documentElement,{childList:true,subtree:true});
+  })();
+  </script>`;
+  const brandedWithEmployeeFix = branded.replace("</body>", employeeTextFix + "</body>");
+  document.open();document.write(brandedWithEmployeeFix);document.close();
   const goatCounter = document.createElement("script");
   goatCounter.dataset.goatcounter = "https://hodge5555.goatcounter.com/count";
   goatCounter.async = true;
