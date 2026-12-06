@@ -158,34 +158,49 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
 
   if (!branded.includes('src="./assets/wigwam-logo.webp"')) throw new Error("Could not integrate the WigWam logo.");
   const employeeTextFix = `<style id="wigwam-saved-employee-contrast">
-    /* Saved employee records are light cards in the management database. */
-    .wigwam-saved-employee-row{background:#171717!important;color:#f8f5e8!important;border:1px solid #514622!important}
-    .wigwam-saved-employee-row *:not(button){color:#f8f5e8!important;-webkit-text-fill-color:#f8f5e8!important}
+    /* The saved-employee manager uses pale rows; keep names dark on those rows. */
+    .wigwam-saved-employee-row,
+    .wigwam-saved-employee-row *:not(button){
+      color:#111!important;
+      -webkit-text-fill-color:#111!important;
+      text-shadow:none!important;
+    }
+    .wigwam-saved-employee-row{background:#fff8ed!important}
     .wigwam-saved-employee-row button{color:#111!important;-webkit-text-fill-color:#111!important}
   </style>
   <script id="wigwam-fix-saved-employee-contrast">
   (function(){
-    function fixSavedEmployeeRows(){
-      document.querySelectorAll("button").forEach(function(editButton){
-        if((editButton.textContent||"").trim().toLowerCase()!=="edit") return;
-        var row=editButton.parentElement;
+    function apply(){
+      document.querySelectorAll("button").forEach(function(button){
+        var label=(button.textContent||"").trim().toLowerCase();
+        if(label!=="edit" && label!=="delete") return;
+        var row=button.parentElement;
         while(row && row!==document.body){
-          var hasDelete=Array.from(row.querySelectorAll("button")).some(function(b){
-            return (b.textContent||"").trim().toLowerCase()==="delete";
-          });
-          if(hasDelete) break;
+          var labels=Array.from(row.querySelectorAll("button")).map(function(b){return (b.textContent||"").trim().toLowerCase()});
+          if(labels.indexOf("edit")!==-1 && labels.indexOf("delete")!==-1) break;
           row=row.parentElement;
         }
-        if(row && row!==document.body){
-          row.classList.add("wigwam-saved-employee-row");
-        }
+        if(!row || row===document.body) return;
+        row.classList.add("wigwam-saved-employee-row");
+        row.style.setProperty("color","#111","important");
+        row.querySelectorAll("*").forEach(function(el){
+          if(el.tagName==="BUTTON") {
+            el.style.setProperty("color","#111","important");
+            el.style.setProperty("-webkit-text-fill-color","#111","important");
+          } else {
+            el.style.setProperty("color","#111","important");
+            el.style.setProperty("-webkit-text-fill-color","#111","important");
+            el.style.setProperty("text-shadow","none","important");
+          }
+        });
       });
     }
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fixSavedEmployeeRows);
-    else fixSavedEmployeeRows();
-    new MutationObserver(fixSavedEmployeeRows).observe(document.documentElement,{childList:true,subtree:true});
+    apply();
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",apply);
+    new MutationObserver(apply).observe(document.documentElement,{childList:true,subtree:true});
+    window.addEventListener("load",apply);
   })();
-  </script>`;
+  </script>`; 
   const brandedWithEmployeeFix = branded.replace("</body>", employeeTextFix + "</body>");
   document.open();document.write(brandedWithEmployeeFix);document.close();
   const goatCounter = document.createElement("script");
