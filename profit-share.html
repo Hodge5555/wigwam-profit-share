@@ -157,55 +157,7 @@ button:hover,.btn:hover,input[type=submit]:hover{filter:saturate(1.15);box-shado
     .replace(/<body([^>]*)>/i, (match, attrs) => match + brandHeader);
 
   if (!branded.includes('src="./assets/wigwam-logo.webp"')) throw new Error("Could not integrate the WigWam logo.");
-  const employeeTextFix = `<style id="wigwam-saved-employee-contrast">
-    .wigwam-saved-employee-row,
-    .wigwam-saved-employee-row *:not(button):not(svg):not(path){
-      color:#000!important;
-      -webkit-text-fill-color:#000!important;
-      text-shadow:none!important;
-      opacity:1!important;
-    }
-    .wigwam-saved-employee-row{background:#fff8ed!important}
-    .wigwam-saved-employee-row button{color:#111!important;-webkit-text-fill-color:#111!important}
-  </style>
-  <script id="wigwam-fix-saved-employee-contrast">
-  (function(){
-    function label(el){return (el.innerText||el.textContent||"").replace(/\\s+/g," ").trim().toLowerCase();}
-    function fix(){
-      var buttons=Array.from(document.querySelectorAll("button,[role=button],input[type=button]"));
-      buttons.forEach(function(edit){
-        if(!/^edit(?:\\b|$)/.test(label(edit))) return;
-        var row=edit.parentElement;
-        while(row && row!==document.body){
-          var controls=Array.from(row.querySelectorAll("button,[role=button],input[type=button]")).map(label);
-          if(controls.some(function(t){return /^edit(?:\\b|$)/.test(t)}) &&
-             controls.some(function(t){return /^delete(?:\\b|$)/.test(t)})) break;
-          row=row.parentElement;
-        }
-        if(!row || row===document.body) return;
-        row.classList.add("wigwam-saved-employee-row");
-        row.style.setProperty("color","#000","important");
-        row.style.setProperty("background-color","#fff8ed","important");
-        Array.from(row.querySelectorAll("*")).forEach(function(node){
-          if(node.matches("button,[role=button],input[type=button]")) return;
-          node.style.setProperty("color","#000","important");
-          node.style.setProperty("-webkit-text-fill-color","#000","important");
-          node.style.setProperty("text-shadow","none","important");
-          node.style.setProperty("opacity","1","important");
-        });
-      });
-    }
-    function start(){
-      fix();
-      new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
-      document.querySelectorAll("iframe").forEach(function(frame){frame.addEventListener("load",function(){try{fix.call(frame.contentDocument)}catch(e){}})});
-    }
-    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start);
-    else start();
-  })();
-  </script>`;
-  const brandedWithEmployeeFix = branded.replace("</body>", employeeTextFix + "</body>");
-  document.open();document.write(brandedWithEmployeeFix);document.close();
+  document.open();document.write(branded);document.close();
   const goatCounter = document.createElement("script");
   goatCounter.dataset.goatcounter = "https://hodge5555.goatcounter.com/count";
   goatCounter.async = true;
